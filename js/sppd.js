@@ -316,7 +316,7 @@ async function handleFormSubmit(e) {
 
     // Ambil data Tingkat Perjalanan Dinas dan Alat Angkutan
     const tingkatPerdinVal = document.getElementById('tingkatPerdin')?.value || 'D';
-    const alatAngkutanVal = document.getElementById('alatAngkutan')?.value || 'Kendaraan Roda 4';
+    const alatAngkutanVal = document.getElementById('alatAngkutan')?.value || 'Kendaraan Roda 2';
   
     // Buat Objek Record Presisi Sesuai Header Kolom Supabase
     const record = {
