@@ -314,6 +314,10 @@ async function handleFormSubmit(e) {
     const namaBendaharaVal = document.getElementById('selectBendahara').value || '';
     const nipBendaharaVal = document.getElementById('nipBendahara').value || '';
 
+    // Ambil data Tingkat Perjalanan Dinas dan Alat Angkutan
+    const tingkatPerdinVal = document.getElementById('tingkatPerdin')?.value || 'D';
+    const alatAngkutanVal = document.getElementById('alatAngkutan')?.value || 'Kendaraan Roda 4';
+  
     // Buat Objek Record Presisi Sesuai Header Kolom Supabase
     const record = {
         id: Date.now(),
@@ -331,7 +335,8 @@ async function handleFormSubmit(e) {
         pengikut: daftarPengikut || [], // JSONB di Supabase
         tempatBerangkat: document.getElementById('tempatBerangkat').value || 'Malahar',
         tempatTujuan: document.getElementById('tempatTujuan').value || '-',
-        alatAngkutan: 'Kendaraan Roda Dua',
+        tingkatan: tingkatPerdinVal,
+        alatAngkutan: alatAngkutanVal,
         tglMulai: document.getElementById('tglMulai').value || null,
         tglKembali: document.getElementById('tglKembali').value || document.getElementById('tglMulai').value || null,
         lamaHari: lamaHariVal,
