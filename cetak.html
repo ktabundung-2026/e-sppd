@@ -1059,8 +1059,9 @@
                 document.getElementById('sppd-nipPelaksana').textContent = recordData.nipPelaksana || recordData.nip || '-';
                 document.getElementById('sppd-pangkatPelaksana').textContent = pangkatDinamis;
                 document.getElementById('sppd-jabatanPelaksana').textContent = recordData.jabatanPelaksana || recordData.jabatan || '-';
-                document.getElementById('sppd-maksudPerdin').textContent = maksudDinamis;
-                document.getElementById('sppd-alatAngkut').textContent = recordData.alatAngkut || 'Kendaraan Roda Dua';
+                document.getElementById('sppd-tingkatan').textContent = tingkatanDinamis;
+				document.getElementById('sppd-maksudPerdin').textContent = maksudDinamis;
+                document.getElementById('sppd-alatAngkut').textContent = alatAngkutanDinamis;
                 document.getElementById('sppd-tempatBerangkat').textContent = recordData.tempatBerangkat || 'Malahar';
                 document.getElementById('sppd-tempatTujuan').textContent = recordData.tempatTujuan || '-';
                 document.getElementById('sppd-lamaHari').textContent = recordData.lamaHari || 1;
@@ -1069,7 +1070,10 @@
                 document.getElementById('sppd-kodeSK').textContent = recordData.kodeSK || '7.01.01.2.01.0003';
                 document.getElementById('sppd-ttd-tgl').textContent = formatTanggalIndo(recordData.tglMulai) || '-';
 
-                const pengikutContainer = document.getElementById('sppd-container-pengikut');
+				const tingkatanDinamis = recordData.tingkatan || recordData.tingkatPerdin || 'D';
+            	const alatAngkutanDinamis = recordData.alatAngkutan || recordData.alatAngkut || 'Kendaraan Roda 4';
+				
+				const pengikutContainer = document.getElementById('sppd-container-pengikut');
                 pengikutContainer.innerHTML = '';
                 if (Array.isArray(recordData.pengikut) && recordData.pengikut.length > 0) {
                     let hasPengikut = false;
