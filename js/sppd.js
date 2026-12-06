@@ -305,74 +305,86 @@ function proceedToStep2() {
 async function handleFormSubmit(e) {
     e.preventDefault();
 
-    const lamaHariVal = parseInt(document.getElementById('lamaHari').value) || 1;
+    const lamaHariVal = parseInt(document.getElementById('lamaHari').value, 10) || 1;
     const biayaPerOrangVal = parseFloat(document.getElementById('biayaPerOrang').value) || 0;
-    const jumlahPersonel = 1 + (daftarPengikut ? daftarPengikut.length : 0);
+    const jumlahPersonel = 1 + (Array.isArray(daftarPengikut) ? daftarPengikut.length : 0);
     const totalBiayaVal = lamaHariVal * biayaPerOrangVal * jumlahPersonel;
 
-    // Ambil data Bendahara yang dipilih
-    const namaBendaharaVal = document.getElementById('selectBendahara').value || '';
-    const nipBendaharaVal = document.getElementById('nipBendahara').value || '';
-
-    // Ambil data Tingkat Perjalanan Dinas dan Alat Angkutan
+    const namaBendaharaVal = document.getElementById('selectBendahara')?.value || '';
+    const nipBendaharaVal = document.getElementById('nipBendahara')?.value || '';
     const tingkatPerdinVal = document.getElementById('tingkatPerdin')?.value || 'D';
     const alatAngkutanVal = document.getElementById('alatAngkutan')?.value || 'Kendaraan Roda 2';
-  
-    // Buat Objek Record Presisi Sesuai Header Kolom Supabase
+
+    const tglMulaiRaw = document.getElementById('tglMulai')?.value || '';
+    const tglKembaliRaw = document.getElementById('tglKembali')?.value || '';
+    const tglMulaiVal = tglMulaiRaw.trim() !== '' ? tglMulaiRaw : null;
+    const tglKembaliVal = tglKembaliRaw.trim() !== '' ? tglKembaliRaw : tglMulaiVal;
+
     const record = {
         id: Date.now(),
-        noSuratTugas: document.getElementById('noSuratTugas').value || '-',
-        noSPPD: document.getElementById('noSPPD').value || '-',
-        noBku: '', // opsional / diisi nanti
-        kodeSK: document.getElementById('step1_kodeSK').value || '',
-        sumberDana: document.getElementById('sumberDana').value || 'DAU',
-        dasarPelaksanaan: `DPA Kecamatan Tabundung Kabupaten Sumba Timur Tahun Anggaran 2026`,
-        maksudPerdin: document.getElementById('maksudPerdin').value || '-',
-        namaPelaksana: document.getElementById('namaPelaksana').value || '-',
-        nipPelaksana: document.getElementById('nipPelaksana').value || '-',
-        pangkatPelaksana: document.getElementById('pangkatPelaksana').value || '-',
-        jabatanPelaksana: document.getElementById('jabatanPelaksana').value || '-',
-        pengikut: daftarPengikut || [], // JSONB di Supabase
-        tempatBerangkat: document.getElementById('tempatBerangkat').value || 'Malahar',
-        tempatTujuan: document.getElementById('tempatTujuan').value || '-',
+        noSuratTugas: document.getElementById('noSuratTugas')?.value.trim() || '-',
+        noSPPD: document.getElementById('noSPPD')?.value.trim() || '-',
+        noBku: '',
+        kodeSK: document.getElementById('step1_kodeSK')?.value || '',
+        sumberDana: document.getElementById('sumberDana')?.value || 'DAU',
+        dasarPelaksanaan: 'DPA Kecamatan Tabundung Kabupaten Sumba Timur Tahun Anggaran 2026',
+        maksudPerdin: document.getElementById('maksudPerdin')?.value.trim() || '-',
+        namaPelaksana: document.getElementById('namaPelaksana')?.value || '-',
+        nipPelaksana: document.getElementById('nipPelaksana')?.value || '-',
+        pangkatPelaksana: document.getElementById('pangkatPelaksana')?.value || '-',
+        jabatanPelaksana: document.getElementById('jabatanPelaksana')?.value || '-',
+        pengikut: Array.isArray(daftarPengikut) ? daftarPengikut : [],
+        tempatBerangkat: document.getElementById('tempatBerangkat')?.value.trim() || 'Malahar',
+        tempatTujuan: document.getElementById('tempatTujuan')?.value.trim() || '-',
         tingkatan: tingkatPerdinVal,
         alatAngkutan: alatAngkutanVal,
-        tglMulai: document.getElementById('tglMulai').value || null,
-        tglKembali: document.getElementById('tglKembali').value || document.getElementById('tglMulai').value || null,
+        tglMulai: tglMulaiVal,
+        tglKembali: tglKembaliVal,
         lamaHari: lamaHariVal,
         biayaPerOrang: biayaPerOrangVal,
         totalBiaya: totalBiayaVal,
-        namaPejabatTujuan: document.getElementById('namaPejabatTujuan').value || '',
-        jabatanPejabatTujuan: document.getElementById('jabatanPejabatTujuan').value || '',
+        namaPejabatTujuan: document.getElementById('namaPejabatTujuan')?.value.trim() || '',
+        jabatanPejabatTujuan: document.getElementById('jabatanPejabatTujuan')?.value.trim() || '',
         nipPejabatTujuan: '-',
-        namaPenggunaAnggaran: document.getElementById('namaPenggunaAnggaran').value || 'RUDOLF UMBU RESI LOLY, ST',
-        nipCamat: document.getElementById('nipPenggunaAnggaran').value || '197205212006041008',
+        namaPenggunaAnggaran: document.getElementById('namaPenggunaAnggaran')?.value.trim() || 'RUDOLF UMBU RESI LOLY, ST',
+        nipCamat: document.getElementById('nipPenggunaAnggaran')?.value.trim() || '197205212006041008',
         pangkatCamat: 'Pembina',
         namaBendahara: namaBendaharaVal,
         nipBendahara: nipBendaharaVal,
-        laporanHasil: document.getElementById('laporanHasil').value || '',
+        laporanHasil: document.getElementById('laporanHasil')?.value.trim() || '',
         createdAt: new Date().toISOString(),
-          
-        // --- TAMBAHAN RUTE 2 ---
-        tempatTujuan2: document.getElementById('tempatTujuan2').value || '',
-        tglTiba2: document.getElementById('tglTiba2').value || '',
-        tglBerangkat2: document.getElementById('tglBerangkat2').value || '',
-        pejabatTujuan2: document.getElementById('pejabatTujuan2').value || '',
-        
-        // --- TAMBAHAN RUTE 3 ---
-        tempatTujuan3: document.getElementById('tempatTujuan3').value || '',
-        tglTiba3: document.getElementById('tglTiba3').value || '',
-        tglBerangkat3: document.getElementById('tglBerangkat3').value || '',
-        pejabatTujuan3: document.getElementById('pejabatTujuan3').value || '',
-        
-   };
 
-    if (window.AppDB) await window.AppDB.saveRecord(record);
-    riwayatSPPD.unshift(record);
+        // Rute II
+        tempatTujuan2: document.getElementById('tempatTujuan2')?.value.trim() || '',
+        tglTiba2: document.getElementById('tglTiba2')?.value || '',
+        tglBerangkat2: document.getElementById('tglBerangkat2')?.value || '',
+        pejabatTujuan2: document.getElementById('pejabatTujuan2')?.value.trim() || '',
 
-    alert("Dokumen SPPD Berhasil Disimpan!");
-    renderHistoryTable();
-    switchStep(3);
+        // Rute III
+        tempatTujuan3: document.getElementById('tempatTujuan3')?.value.trim() || '',
+        tglTiba3: document.getElementById('tglTiba3')?.value || '',
+        tglBerangkat3: document.getElementById('tglBerangkat3')?.value || '',
+        pejabatTujuan3: document.getElementById('pejabatTujuan3')?.value.trim() || ''
+    };
+
+    try {
+        if (!window.AppDB || typeof window.AppDB.saveRecord !== 'function') {
+            throw new Error('Modul AppDB.saveRecord tidak ditemukan. Periksa file js/db.js.');
+        }
+
+        const saveResult = await window.AppDB.saveRecord(record);
+        if (saveResult && saveResult.error) {
+            throw new Error(saveResult.error.message || JSON.stringify(saveResult.error));
+        }
+
+        riwayatSPPD.unshift(record);
+        alert('Dokumen SPPD Berhasil Disimpan!');
+        renderHistoryTable();
+        switchStep(3);
+    } catch (err) {
+        console.error('Gagal menyimpan data ke riwayat_perdin:', err);
+        alert('Gagal menyimpan data ke database: ' + (err.message || err));
+    }
 }
 
 // Helper Format Rupiah (contoh: 1200 -> Rp. 1.200)
